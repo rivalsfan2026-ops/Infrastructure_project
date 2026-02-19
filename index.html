@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infrastructure & Subsurface Sensing</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI;}
+
+html{scroll-behavior:smooth;}
+
+body{
+background:linear-gradient(-45deg,#ff0080,#7928ca,#00f2fe,#ffcc00);
+background-size:400% 400%;
+animation:gradientBG 12s ease infinite;
+color:white;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+nav{
+background:rgba(0,0,0,0.6);
+padding:15px;
+text-align:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav a{
+color:white;
+margin:0 15px;
+font-weight:bold;
+text-decoration:none;
+font-size:18px;
+}
+
+nav a:hover{color:#ffcc00;}
+
+.section{
+max-width:1200px;
+margin:auto;
+padding:60px 20px;
+}
+
+.card{
+background:rgba(0,0,0,0.6);
+padding:30px;
+margin:40px 0;
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+
+h1{
+text-align:center;
+font-size:48px;
+color:#ffcc00;
+margin-top:30px;
+}
+
+h2{
+font-size:32px;
+color:#00f2fe;
+margin-bottom:20px;
+}
+
+p,li{
+font-size:18px;
+line-height:1.7;
+}
+
+.fun{
+color:#ffcc00;
+font-weight:bold;
+margin-top:10px;
+}
+
+canvas{
+background:white;
+border-radius:15px;
+display:block;
+margin:30px auto;
+width:90%;
+height:500px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:rgba(0,0,0,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#overview">Overview</a>
+<a href="#methods">Methods</a>
+<a href="#applications">Applications</a>
+<a href="#analytics">Analytics</a>
+<a href="#future">Future</a>
+</nav>
+
+<h1>Infrastructure & Subsurface Sensing</h1>
+
+<div class="section">
+
+<div class="card" id="overview">
+<h2>🌍 Overview</h2>
+<p>
+Infrastructure and Subsurface Sensing involves technologies that detect underground
+pipelines, soil layers, cavities, foundations, and hidden utilities.
+These systems reduce construction risks and improve infrastructure safety.
+</p>
+<p class="fun">💡 Fun Fact: Some radar systems can detect underground objects without digging!</p>
+</div>
+
+<div class="card" id="methods">
+<h2>📡 Key Methods</h2>
+<p><b>Ground Penetrating Radar (GPR):</b> Uses radar waves for imaging underground structures.</p>
+<p><b>Electrical Resistivity Tomography (ERT):</b> Detects moisture and cavities using soil resistance.</p>
+<p><b>Seismic Methods:</b> Uses sound waves to analyze deep subsurface layers.</p>
+<p><b>IoT Sensors:</b> Embedded sensors monitor infrastructure health in real time.</p>
+</div>
+
+<div class="card" id="applications">
+<h2>🏗 Applications</h2>
+<ul>
+<li>Utility and Pipeline Detection</li>
+<li>Bridge and Tunnel Structural Monitoring</li>
+<li>Environmental Risk Assessment</li>
+<li>Smart City Infrastructure Planning</li>
+</ul>
+<p>
+These applications save millions in repair costs and prevent structural failures.
+</p>
+<p class="fun">💡 Fun Fact: Smart monitoring can extend bridge life by up to 40%.</p>
+</div>
+
+<div class="card" id="analytics">
+<h2>📊 Sensor Usage Distribution (Pie Chart)</h2>
+<canvas id="pieChart"></canvas>
+
+<h2>📈 Technology Performance (Bar Graph)</h2>
+<canvas id="barChart"></canvas>
+</div>
+
+<div class="card" id="future">
+<h2>🚀 Future Technologies</h2>
+<p>
+Artificial Intelligence and Machine Learning are transforming subsurface sensing
+through predictive maintenance and automated anomaly detection.
+</p>
+<p>
+Drone-based sensing, robotic underground exploration,
+and digital twin simulations represent the next generation of infrastructure monitoring.
+</p>
+<p class="fun">💡 Fun Fact: AI can detect underground pipe failures before visible cracks appear!</p>
+</div>
+
+</div>
+
+<footer>
+Complete Interactive Infrastructure Website
+</footer>
+
+<script>
+/* PIE CHART */
+var pie = document.getElementById("pieChart").getContext("2d");
+var data=[40,25,20,15];
+var colors=["#ff0080","#7928ca","#00f2fe","#ffcc00"];
+var total=data.reduce((a,b)=>a+b,0);
+var start=0;
+
+for(var i=0;i<data.length;i++){
+var slice=2*Math.PI*data[i]/total;
+pie.beginPath();
+pie.moveTo(250,250);
+pie.arc(250,250,200,start,start+slice);
+pie.fillStyle=colors[i];
+pie.fill();
+start+=slice;
+}
+
+/* BAR GRAPH */
+var bar=document.getElementById("barChart").getContext("2d");
+var values=[90,85,75,95];
+var labels=["Accuracy","Depth","Cost","Real-time"];
+var barColors=["#00f2fe","#ff0080","#ffcc00","#7928ca"];
+
+for(var i=0;i<values.length;i++){
+bar.fillStyle=barColors[i];
+bar.fillRect(150*i+80,450-values[i]*3,80,values[i]*3);
+bar.fillStyle="black";
+bar.fillText(labels[i],150*i+80,470);
+}
+</script>
+
+</body>
+</html>
